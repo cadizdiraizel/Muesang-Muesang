@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- WebView butuh internet untuk memuat halaman Muse. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:allowBackup="true"
+        android:label="Museang Muesang"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:theme="@style/Theme.AppCompat.DayNight">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            Tampilan slot penuh. SlotActivity sendiri TIDAK pernah diluncurkan langsung:
+            tiap slot dibuka lewat salah satu alias di bawah, supaya tiap slot berjalan
+            di PROSES Android-nya sendiri (":slot1" .. ":slot10").
+
+            Kenapa ini penting: WebView.setDataDirectorySuffix() hanya bisa dipanggil
+            sekali per proses. Satu proses per slot = satu suffix per slot = cookie &
+            local storage tiap akun Muse benar-benar terpisah (PRD §2). Tanpa ini,
+            10 slot dalam satu proses akan berbagi satu direktori data dan login
+            saling menabrak.
+        -->
+        <activity
+            android:name=".SlotActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <activity-alias android:name=".Slot1"  android:targetActivity=".SlotActivity" android:exported="false" android:process=":slot1" />
+        <activity-alias android:name=".Slot2"  android:targetActivity=".SlotActivity" android:exported="false" android:process=":slot2" />
+        <activity-alias android:name=".Slot3"  android:targetActivity=".SlotActivity" android:exported="false" android:process=":slot3" />
+        <activity-alias android:name=".Slot4"  android:targetActivity=".SlotActivity" android:exported="false" android:process=":slot4" />
+        <activity-alias android:name=".Slot5"  android:targetActivity=".SlotActivity" android:exported="false" android:process=":slot5" />
+        <activity-alias android:name=".Slot6"  android:targetActivity=".SlotActivity" android:exported="false" android:process=":slot6" />
+        <activity-alias android:name=".Slot7"  android:targetActivity=".SlotActivity" android:exported="false" android:process=":slot7" />
+        <activity-alias android:name=".Slot8"  android:targetActivity=".SlotActivity" android:exported="false" android:process=":slot8" />
+        <activity-alias android:name=".Slot9"  android:targetActivity=".SlotActivity" android:exported="false" android:process=":slot9" />
+        <activity-alias android:name=".Slot10" android:targetActivity=".SlotActivity" android:exported="false" android:process=":slot10" />
+
+    </application>
+</manifest>
