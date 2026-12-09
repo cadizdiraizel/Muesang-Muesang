@@ -11,12 +11,28 @@ android {
         applicationId "com.cadiz.museangmuesang"
         minSdk 26
         targetSdk 34
-        versionCode 2
-        versionName "2.0"
+        versionCode 3
+        versionName "2.1"
+    }
+    // Keystore TETAP yang ikut ter-commit di repo: semua build (lokal maupun
+    // GitHub Actions) bertanda tangan sama, jadi APK baru selalu bisa
+    // di-install menimpa versi lama tanpa hapus data. Ini kunci kompatibilitas
+    // update untuk aplikasi pribadi sideload, BUKAN kunci Play Store.
+    signingConfigs {
+        update {
+            storeFile file("update-keystore.jks")
+            storePassword "museang-update-key"
+            keyAlias "museang"
+            keyPassword "museang-update-key"
+        }
     }
     buildTypes {
+        debug {
+            signingConfig signingConfigs.update
+        }
         release {
             minifyEnabled false
+            signingConfig signingConfigs.update
         }
     }
     compileOptions {
