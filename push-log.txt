@@ -1,0 +1,12 @@
+﻿MULAI PUSH 13:47:18
+SELESAI PUSH 13:48:55
+git : To https://github.com/cadizdiraizel/Muesang-Muesang.git
+At C:\Users\tawonnn\muesang-push\push-muesang.ps1:6 char:10
++   $out = git push -u origin main 2>&1 | Out-String
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (To https://gith...ang-Muesang.git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   296dcd9..9a454ff  main -> main
+branch 'main' set up to track 'origin/main'.
+

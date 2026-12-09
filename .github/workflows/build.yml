@@ -16,8 +16,15 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Siapkan Android SDK
-        uses: android-actions/setup-android@v3
+      # TIDAK lagi memakai android-actions/setup-android@v3:
+      # langkah itu gagal pada run #1 (9 Des 2026).
+      # Runner ubuntu-latest GitHub SUDAH membawa Android SDK
+      # terpasang (ANDROID_SDK_ROOT + platform android-34),
+      # jadi Gradle langsung menemukan SDK tanpa langkah tambahan.
+      - name: Cek SDK bawaan runner
+        run: |
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          ls "$ANDROID_SDK_ROOT/platforms"
 
       - name: Siapkan Gradle 8.7
         uses: gradle/actions/setup-gradle@v3
