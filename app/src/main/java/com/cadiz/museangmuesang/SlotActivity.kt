@@ -121,7 +121,7 @@ class SlotActivity : AppCompatActivity() {
         val toolbar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             setBackgroundColor(MarkasUi.NAVY_PANEL)
-            setPadding(8.dp(), 8.dp(), 8.dp(), 8.dp())
+            setPadding(dp(8), dp(8), dp(8), dp(8))
         }
         toolbar.addView(MarkasUi.toolbarButton(this, "‹ Beranda").apply {
             setOnClickListener { finish() }
@@ -132,7 +132,7 @@ class SlotActivity : AppCompatActivity() {
             setTextColor(MarkasUi.TEXT)
             typeface = android.graphics.Typeface.DEFAULT_BOLD
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-            setPadding(12.dp(), 0, 12.dp(), 0)
+            setPadding(dp(12), 0, dp(12), 0)
         }
         toolbar.addView(titleView)
         toolbar.addView(MarkasUi.toolbarButton(this, "Oper").apply {
@@ -152,7 +152,7 @@ class SlotActivity : AppCompatActivity() {
         amanBar = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(MarkasUi.NAVY_PANEL)
-            setPadding(12.dp(), 10.dp(), 12.dp(), 10.dp())
+            setPadding(dp(12), dp(10), dp(12), dp(10))
             visibility = View.GONE
         }
         amanBar.addView(TextView(this).apply {
@@ -163,7 +163,7 @@ class SlotActivity : AppCompatActivity() {
         })
         val amanButtons = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
-            setPadding(0, 8.dp(), 0, 0)
+            setPadding(0, dp(8), 0, 0)
         }
         amanButtons.addView(MarkasUi.primaryButton(this, "Lanjut ke slot berikutnya ›").apply {
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)

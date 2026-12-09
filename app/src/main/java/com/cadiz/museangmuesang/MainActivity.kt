@@ -49,7 +49,7 @@ class MainActivity : AppCompatActivity() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(MarkasUi.NAVY_BG)
-            setPadding(20.dp(), 20.dp(), 20.dp(), 20.dp())
+            setPadding(dp(20), dp(20), dp(20), dp(20))
         }
 
         // Header aplikasi.
@@ -67,13 +67,13 @@ class MainActivity : AppCompatActivity() {
         countView = TextView(this).apply {
             textSize = 13f
             setTextColor(MarkasUi.TEXT_MUTED)
-            setPadding(0, 6.dp(), 0, 0)
+            setPadding(0, dp(6), 0, 0)
         }
         root.addView(countView)
 
         grid = GridLayout(this).apply {
             columnCount = 2
-            setPadding(0, 14.dp(), 0, 14.dp())
+            setPadding(0, dp(14), 0, dp(14))
         }
         val scroll = ScrollView(this).apply {
             addView(grid)
@@ -96,7 +96,7 @@ class MainActivity : AppCompatActivity() {
                 "aplikasi tidak menyimpan password. Status diperbarui setiap kali slot dibuka."
             textSize = 12f
             setTextColor(MarkasUi.TEXT_MUTED)
-            setPadding(0, 12.dp(), 0, 0)
+            setPadding(0, dp(12), 0, 0)
         })
 
         setContentView(root)
@@ -119,7 +119,7 @@ class MainActivity : AppCompatActivity() {
                 text = "Belum ada slot.\nKetuk “Tambah slot” untuk menambahkan akun Muse pertama."
                 textSize = 15f
                 setTextColor(MarkasUi.TEXT_MUTED)
-                setPadding(8.dp(), 24.dp(), 8.dp(), 24.dp())
+                setPadding(dp(8), dp(24), dp(8), dp(24))
             })
         }
     }
@@ -127,18 +127,18 @@ class MainActivity : AppCompatActivity() {
     private fun buildCard(slot: Slot): View {
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(14.dp(), 14.dp(), 14.dp(), 14.dp())
+            setPadding(dp(14), dp(14), dp(14), dp(14))
             background = GradientDrawable().apply {
                 setColor(slot.color)
-                cornerRadius = 20.dp().toFloat()
-                setStroke(2.dp(), MarkasUi.GOLD)
+                cornerRadius = dp(20).toFloat()
+                setStroke(dp(2), MarkasUi.GOLD)
             }
             layoutParams = GridLayout.LayoutParams().apply {
                 width = 0
                 columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f)
-                setMargins(6.dp(), 6.dp(), 6.dp(), 6.dp())
+                setMargins(dp(6), dp(6), dp(6), dp(6))
             }
-            minimumHeight = 158.dp()
+            minimumHeight = dp(158)
         }
         card.addView(TextView(this).apply {
             text = slot.name
@@ -161,20 +161,20 @@ class MainActivity : AppCompatActivity() {
             gravity = Gravity.CENTER_VERTICAL
             background = GradientDrawable().apply {
                 setColor(Color.argb(110, 0, 0, 0))
-                cornerRadius = 12.dp().toFloat()
+                cornerRadius = dp(12).toFloat()
             }
-            setPadding(10.dp(), 5.dp(), 10.dp(), 5.dp())
+            setPadding(dp(10), dp(5), dp(10), dp(5))
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { setMargins(0, 10.dp(), 0, 6.dp()) }
+            ).apply { setMargins(0, dp(10), 0, dp(6)) }
         }
         chip.addView(View(this).apply {
             background = GradientDrawable().apply {
                 setColor(dotColor)
                 shape = GradientDrawable.OVAL
             }
-            layoutParams = LinearLayout.LayoutParams(11.dp(), 11.dp())
+            layoutParams = LinearLayout.LayoutParams(dp(11), dp(11))
         })
         chip.addView(TextView(this).apply {
             text = "  $statusText"
@@ -195,7 +195,7 @@ class MainActivity : AppCompatActivity() {
             setTextColor(Color.WHITE)
             background = GradientDrawable().apply {
                 setColor(Color.argb(70, 255, 255, 255))
-                cornerRadius = 10.dp().toFloat()
+                cornerRadius = dp(10).toFloat()
             }
             setOnClickListener { showSlotDialog(slot) }
         })
@@ -228,7 +228,7 @@ class MainActivity : AppCompatActivity() {
 
         val body = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(24.dp(), 8.dp(), 24.dp(), 8.dp())
+            setPadding(dp(24), dp(8), dp(24), dp(8))
         }
         val nameInput = EditText(this).apply {
             hint = "Nama slot, mis. Akun Konten"
@@ -236,7 +236,7 @@ class MainActivity : AppCompatActivity() {
             setText(slot?.name ?: "")
         }
         body.addView(nameInput)
-        body.addView(TextView(this).apply { text = "Warna kartu:"; setPadding(0, 16.dp(), 0, 8.dp()) })
+        body.addView(TextView(this).apply { text = "Warna kartu:"; setPadding(0, dp(16), 0, dp(8)) })
 
         val swatches = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -255,8 +255,8 @@ class MainActivity : AppCompatActivity() {
                     setColor(c)
                     shape = GradientDrawable.OVAL
                 }
-                layoutParams = LinearLayout.LayoutParams(36.dp(), 36.dp()).apply {
-                    setMargins(3.dp(), 0, 3.dp(), 0)
+                layoutParams = LinearLayout.LayoutParams(dp(36), dp(36)).apply {
+                    setMargins(dp(3), 0, dp(3), 0)
                 }
                 setOnClickListener {
                     chosenColor = c
@@ -297,7 +297,7 @@ class MainActivity : AppCompatActivity() {
             val extra = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER
-                setPadding(0, 12.dp(), 0, 0)
+                setPadding(0, dp(12), 0, 0)
             }
             fun smallBtn(t: String, action: () -> Unit) = Button(this).apply {
                 text = t

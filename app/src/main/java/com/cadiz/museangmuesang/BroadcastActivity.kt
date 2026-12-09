@@ -66,7 +66,7 @@ class BroadcastActivity : AppCompatActivity() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(MarkasUi.NAVY_BG)
-            setPadding(20.dp(), 20.dp(), 20.dp(), 20.dp())
+            setPadding(dp(20), dp(20), dp(20), dp(20))
         }
         root.addView(TextView(this).apply {
             text = "Broadcast"
@@ -78,7 +78,7 @@ class BroadcastActivity : AppCompatActivity() {
             text = "Satu pesan, dikirim ke banyak slot sekaligus."
             textSize = 13f
             setTextColor(MarkasUi.TEXT_MUTED)
-            setPadding(0, 4.dp(), 0, 14.dp())
+            setPadding(0, dp(4), 0, dp(14))
         })
 
         val scrollContent = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -94,8 +94,8 @@ class BroadcastActivity : AppCompatActivity() {
             setTextColor(MarkasUi.TEXT)
             minLines = 4
             gravity = android.view.Gravity.TOP or android.view.Gravity.START
-            background = MarkasUi.rounded(MarkasUi.NAVY_PANEL, 12f, MarkasUi.CYAN_DARK, 1.dp())
-            setPadding(14.dp(), 12.dp(), 14.dp(), 12.dp())
+            background = MarkasUi.rounded(MarkasUi.NAVY_PANEL, 12f, MarkasUi.CYAN_DARK, dp(1))
+            setPadding(dp(14), dp(12), dp(14), dp(12))
         }
         scrollContent.addView(messageInput)
 
@@ -103,7 +103,7 @@ class BroadcastActivity : AppCompatActivity() {
             text = "Mode:"
             setTextColor(MarkasUi.TEXT)
             textSize = 14f
-            setPadding(0, 16.dp(), 0, 6.dp())
+            setPadding(0, dp(16), 0, dp(6))
         })
         modeGroup = RadioGroup(this).apply { orientation = RadioGroup.VERTICAL }
         val safeRadio = RadioButton(this).apply {
@@ -130,7 +130,7 @@ class BroadcastActivity : AppCompatActivity() {
             text = "Slot tujuan:"
             setTextColor(MarkasUi.TEXT)
             textSize = 14f
-            setPadding(0, 16.dp(), 0, 6.dp())
+            setPadding(0, dp(16), 0, dp(6))
         })
         checksBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         scrollContent.addView(checksBox)
@@ -138,7 +138,7 @@ class BroadcastActivity : AppCompatActivity() {
         statusView = TextView(this).apply {
             textSize = 13f
             setTextColor(MarkasUi.CYAN)
-            setPadding(0, 14.dp(), 0, 0)
+            setPadding(0, dp(14), 0, 0)
         }
         scrollContent.addView(statusView)
 
@@ -146,7 +146,7 @@ class BroadcastActivity : AppCompatActivity() {
             text = "Hasil per slot:"
             setTextColor(MarkasUi.TEXT)
             textSize = 14f
-            setPadding(0, 12.dp(), 0, 6.dp())
+            setPadding(0, dp(12), 0, dp(6))
         })
         resultsBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         scrollContent.addView(resultsBox)
@@ -376,11 +376,11 @@ class BroadcastActivity : AppCompatActivity() {
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 background = MarkasUi.rounded(MarkasUi.NAVY_PANEL, 10f)
-                setPadding(12.dp(), 10.dp(), 12.dp(), 10.dp())
+                setPadding(dp(12), dp(10), dp(12), dp(10))
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
-                ).apply { setMargins(0, 0, 0, 8.dp()) }
+                ).apply { setMargins(0, 0, 0, dp(8)) }
             }
             row.addView(TextView(this).apply {
                 text = "${r.slotName} — ${r.status}"
