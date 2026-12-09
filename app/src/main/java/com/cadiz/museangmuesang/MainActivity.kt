@@ -3,6 +3,7 @@ package com.cadiz.museangmuesang
 import android.content.ComponentName
 import android.content.Intent
 import android.graphics.Color
+import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.text.InputType
@@ -17,13 +18,18 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import com.cadiz.museangmuesang.MarkasUi.dp
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
 /**
- * Beranda Tahap 1 (PRD §3.1–3.2): kisi kartu slot + tambah/kelola slot.
+ * Beranda (PRD §3.1–3.2): kisi kartu slot + tambah/kelola slot.
  * UI dibangun dari kode (pola MochiKu) supaya proyek tetap kecil.
+ *
+ * Tahap 2: tampilan dipoles ke tema gelap Markas Cadiz (navy, cyan, emas) —
+ * header rapi, kartu slot dengan chip status (Masuk = hijau, Perlu login =
+ * merah, Belum dicek = abu), dan tombol Broadcast menuju layar broadcast.
  *
  * Status kartu: "Sedang jalan" bila proses slot sedang berjalan,
  * kalau tidak memakai status terakhir yang terdeteksi saat slot dibuka.
@@ -36,27 +42,38 @@ class MainActivity : AppCompatActivity() {
     private lateinit var grid: GridLayout
     private lateinit var countView: TextView
 
-    private fun Int.dp(): Int = (this * resources.displayMetrics.density).toInt()
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         repo = SlotRepository(this)
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
+            setBackgroundColor(MarkasUi.NAVY_BG)
             setPadding(20.dp(), 20.dp(), 20.dp(), 20.dp())
         }
+
+        // Header aplikasi.
         root.addView(TextView(this).apply {
             text = "Museang Muesang"
             textSize = 26f
-            setTextColor(Color.BLACK)
+            setTextColor(MarkasUi.GOLD)
+            typeface = Typeface.DEFAULT_BOLD
         })
-        countView = TextView(this).apply { textSize = 14f }
+        root.addView(TextView(this).apply {
+            text = "Multi-akun Muse dalam satu aplikasi"
+            textSize = 13f
+            setTextColor(MarkasUi.CYAN)
+        })
+        countView = TextView(this).apply {
+            textSize = 13f
+            setTextColor(MarkasUi.TEXT_MUTED)
+            setPadding(0, 6.dp(), 0, 0)
+        }
         root.addView(countView)
 
         grid = GridLayout(this).apply {
             columnCount = 2
-            setPadding(0, 16.dp(), 0, 16.dp())
+            setPadding(0, 14.dp(), 0, 14.dp())
         }
         val scroll = ScrollView(this).apply {
             addView(grid)
@@ -66,14 +83,19 @@ class MainActivity : AppCompatActivity() {
         }
         root.addView(scroll)
 
-        root.addView(Button(this).apply {
-            text = "＋ Tambah slot"
+        root.addView(MarkasUi.primaryButton(this, "Broadcast ke banyak slot").apply {
+            setOnClickListener {
+                startActivity(Intent(this@MainActivity, BroadcastActivity::class.java))
+            }
+        })
+        root.addView(MarkasUi.secondaryButton(this, "＋ Tambah slot").apply {
             setOnClickListener { showSlotDialog(null) }
         })
         root.addView(TextView(this).apply {
             text = "Login dilakukan di halaman resmi Muse di dalam slot — " +
                 "aplikasi tidak menyimpan password. Status diperbarui setiap kali slot dibuka."
             textSize = 12f
+            setTextColor(MarkasUi.TEXT_MUTED)
             setPadding(0, 12.dp(), 0, 0)
         })
 
@@ -87,7 +109,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun refreshGrid() {
         val slots = repo.loadSlots()
-        countView.text = "${slots.size} / ${SlotRepository.MAX_SLOTS} slot"
+        countView.text = "${slots.size} / ${SlotRepository.MAX_SLOTS} slot terpakai"
         grid.removeAllViews()
         for (slot in slots) {
             grid.addView(buildCard(slot))
@@ -96,6 +118,7 @@ class MainActivity : AppCompatActivity() {
             grid.addView(TextView(this).apply {
                 text = "Belum ada slot.\nKetuk “Tambah slot” untuk menambahkan akun Muse pertama."
                 textSize = 15f
+                setTextColor(MarkasUi.TEXT_MUTED)
                 setPadding(8.dp(), 24.dp(), 8.dp(), 24.dp())
             })
         }
@@ -104,57 +127,76 @@ class MainActivity : AppCompatActivity() {
     private fun buildCard(slot: Slot): View {
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(16.dp(), 16.dp(), 16.dp(), 16.dp())
+            setPadding(14.dp(), 14.dp(), 14.dp(), 14.dp())
             background = GradientDrawable().apply {
                 setColor(slot.color)
-                cornerRadius = 18.dp().toFloat()
+                cornerRadius = 20.dp().toFloat()
+                setStroke(2.dp(), MarkasUi.GOLD)
             }
             layoutParams = GridLayout.LayoutParams().apply {
                 width = 0
                 columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f)
                 setMargins(6.dp(), 6.dp(), 6.dp(), 6.dp())
             }
-            minimumHeight = 150.dp()
+            minimumHeight = 158.dp()
         }
         card.addView(TextView(this).apply {
             text = slot.name
             textSize = 18f
+            typeface = Typeface.DEFAULT_BOLD
             setTextColor(Color.WHITE)
         })
+
+        // Chip status: pil gelap transparan + titik berwarna + label.
         val running = repo.isSlotProcessRunning(slot.processIndex)
         val statusText = if (running) "Sedang jalan" else slot.status.label
         val dotColor = when {
-            running -> Color.YELLOW
-            slot.status == SlotStatus.LOGGED_IN -> Color.GREEN
-            slot.status == SlotStatus.NEEDS_LOGIN -> Color.RED
-            else -> Color.LTGRAY
+            running -> MarkasUi.GOLD
+            slot.status == SlotStatus.LOGGED_IN -> MarkasUi.GREEN
+            slot.status == SlotStatus.NEEDS_LOGIN -> MarkasUi.RED
+            else -> MarkasUi.GRAY_CHIP
         }
-        val statusRow = LinearLayout(this).apply {
+        val chip = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(0, 10.dp(), 0, 4.dp())
+            background = GradientDrawable().apply {
+                setColor(Color.argb(110, 0, 0, 0))
+                cornerRadius = 12.dp().toFloat()
+            }
+            setPadding(10.dp(), 5.dp(), 10.dp(), 5.dp())
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { setMargins(0, 10.dp(), 0, 6.dp()) }
         }
-        statusRow.addView(View(this).apply {
+        chip.addView(View(this).apply {
             background = GradientDrawable().apply {
                 setColor(dotColor)
                 shape = GradientDrawable.OVAL
             }
-            layoutParams = LinearLayout.LayoutParams(12.dp(), 12.dp())
+            layoutParams = LinearLayout.LayoutParams(11.dp(), 11.dp())
         })
-        statusRow.addView(TextView(this).apply {
+        chip.addView(TextView(this).apply {
             text = "  $statusText"
-            textSize = 14f
+            textSize = 13f
             setTextColor(Color.WHITE)
         })
-        card.addView(statusRow)
+        card.addView(chip)
+
         card.addView(TextView(this).apply {
             text = if (slot.lastActive == 0L) "Belum pernah dibuka"
             else "Terakhir aktif: ${relativeTime(slot.lastActive)}"
             textSize = 12f
-            setTextColor(Color.argb(220, 255, 255, 255))
+            setTextColor(Color.argb(225, 255, 255, 255))
         })
         card.addView(Button(this).apply {
             text = "Kelola"
+            isAllCaps = false
+            setTextColor(Color.WHITE)
+            background = GradientDrawable().apply {
+                setColor(Color.argb(70, 255, 255, 255))
+                cornerRadius = 10.dp().toFloat()
+            }
             setOnClickListener { showSlotDialog(slot) }
         })
         card.setOnClickListener { openSlot(slot) }

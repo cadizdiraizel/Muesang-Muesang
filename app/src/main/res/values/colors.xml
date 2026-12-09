@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="navy">#1B2A4A</color>
-    <color name="cyan">#0891B2</color>
+    <!-- Palet Markas Cadiz (Tahap 2): navy gelap, cyan, emas. -->
+    <color name="navy">#0B1D33</color>
+    <color name="navy_panel">#122A47</color>
+    <color name="cyan">#22B8D8</color>
     <color name="gold">#D4A017</color>
 </resources>
